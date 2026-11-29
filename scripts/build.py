@@ -65,11 +65,30 @@ def poem_article(p):
     )
 
 
-def fulltext_home():
-    arts = "".join(poem_article(p) for p in full["poems"])
+def poem_excerpt(p):
+    """The opening stanza only, linking to the poem's own page.
+
+    The homepage used to bake all nine poems in full here — 80% of its height,
+    repeated under the interactive browser that already holds the same text.
+    Each poem's full text lives (and is canonical) at /poem/<id>/; the homepage
+    just has to open the door."""
+    first = p["stanzas"][0]
     return (
-        '<div class="section-head"><h2>The complete poems</h2>'
-        '<p>All nine, in full — the entire text of the collection.</p></div>'
+        f'<article class="read-poem" id="read-{p["id"]}">'
+        f'<h3><a href="{BASE}/poem/{p["id"]}/">{html.escape(p["title"])}</a></h3>'
+        f'<p class="read-meta">I came to be free · page {p["page"]}</p>'
+        f'<div class="read-stanzas">{stanza_html(first["lines"])}</div>'
+        f'<p class="read-more"><a href="{BASE}/poem/{p["id"]}/">'
+        f'Read “{html.escape(p["title"])}” in full</a></p>'
+        f'</article>'
+    )
+
+
+def fulltext_home():
+    arts = "".join(poem_excerpt(p) for p in full["poems"])
+    return (
+        '<div class="section-head"><h2>Begin reading</h2>'
+        '<p>How each poem opens — every poem has a page of its own.</p></div>'
         f'<div class="read-body">{arts}</div>'
     )
 
