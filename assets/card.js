@@ -34,9 +34,9 @@
   }
 
   function fontFor(s, size) {
-    if (s === 'i') return 'italic 300 ' + size + 'px ' + DISPLAY;
+    if (s === 'i') return 'italic 400 ' + size + 'px ' + DISPLAY;
     if (s === 'b') return '600 ' + size + 'px ' + DISPLAY;
-    return '300 ' + size + 'px ' + DISPLAY;
+    return '400 ' + size + 'px ' + DISPLAY;
   }
 
   function lineWidth(ctx, runs, size) {

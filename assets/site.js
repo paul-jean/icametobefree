@@ -133,7 +133,11 @@
   function show(q, mode) {
     if (!q) return;
     state.current = q;
-    $('#stage-poem').textContent = 'from “' + state.poemsById[q.poem].title + '”';
+    var poemTitle = state.poemsById[q.poem].title;
+    $('#stage-poem').textContent = 'from “' + poemTitle + '”';
+    // Screen readers can't see the canvas — carry the passage in its label.
+    canvas.setAttribute('aria-label',
+      q.lines.join(' / ').replace(/\*/g, '') + ' — from “' + poemTitle + '”');
     $('#stage-fallback').hidden = true;
     $('#status').textContent = '';
 
